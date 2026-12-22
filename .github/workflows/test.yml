@@ -18,13 +18,14 @@ jobs:
     steps:
 
       # 1. Checkout SHA-256 compatible repository
-      - name: Checkout repository
-        uses: actions/checkout@v7
+            - name: Run DZIP from external repository
+        uses: hussainkhilsk-wq/DZIP@main
         with:
-          ref: main
-          fetch-depth: 1
-          persist-credentials: true
-
+          source: 'archives/*'
+          destination: './extracted'
+          overwrite: 'true'
+          delete-archive: 'false'
+         2a
       # 2. Find exactly one ZIP
       - name: Find ZIP in repository root
         id: findzip
